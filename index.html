@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>水滸傳 SHZ.212</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-CL_r_oAk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CooWOAUr.css">
+  </head>
+  <body>
+    <!-- 舞台畫布（PixiJS）：鋪滿視窗，墊在 HUD 底下 -->
+    <div id="stage-canvas"></div>
+
+    <div id="app">
+      <header class="topbar">
+        <div class="chip">
+          <span id="player-name"></span>
+          <span class="demo-tag hidden" id="demo-tag" title="遊戲邏輯在瀏覽器內執行，僅供展示">展示版</span>
+        </div>
+        <div class="gold-box">
+          <span class="coin-icon"></span>
+          <span id="gold">—</span>
+        </div>
+        <div class="top-actions">
+          <button id="btn-paytable" class="ghost">賠率表</button>
+          <button id="btn-mute" class="ghost" title="音效開關">音效</button>
+          <button id="btn-reset" class="ghost hidden">重置</button>
+        </div>
+      </header>
+
+      <!-- 舞台在畫布上的位置由這塊區域決定 -->
+      <main class="stage-slot" id="stage-slot"></main>
+
+      <section class="win-banner" id="win-banner"></section>
+
+      <footer class="controls">
+        <div class="bet">
+          <button id="bet-down" class="round">−</button>
+          <div class="bet-box">
+            <span class="label">總押注</span>
+            <span id="bet">—</span>
+          </div>
+          <button id="bet-up" class="round">＋</button>
+        </div>
+        <div class="win-box">
+          <span class="label">贏分</span>
+          <span id="win">0</span>
+        </div>
+        <button id="btn-buy" class="buy hidden" title="直接進入小瑪莉">
+          <span class="buy-title">購買小瑪莉</span>
+          <span class="buy-price" id="buy-price"></span>
+        </button>
+        <button id="btn-auto" class="ghost auto">自動</button>
+        <button id="btn-spin" class="spin"><span>開始</span></button>
+      </footer>
+    </div>
+
+    <div class="overlay hidden" id="paytable">
+      <div class="paytable-card">
+        <button class="close" id="paytable-close">✕</button>
+        <h2>賠率表</h2>
+        <p class="hint">單線得分 = 賠率 × 總押注 ÷ 9；全盤得分 = 全盤賠率 × 總押注。可左往右或右往左連線。</p>
+        <table id="paytable-table"></table>
+        <h3>中獎線</h3>
+        <div class="payline-thumbs" id="payline-thumbs"></div>
+        <h3>小瑪莉（水滸傳 3/4/5 連 → 1/2/3 局）</h3>
+        <p class="hint">外圈跑燈與中央任一圖標相同即得跑燈分；停在 EXIT 不得分。得分 = 賠率 × 總押注。</p>
+        <div class="outer-pay" id="outer-pay"></div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="dialog">
+      <div class="dialog-card">
+        <p id="dialog-text"></p>
+        <div class="dialog-actions">
+          <button id="dialog-cancel" class="ghost">取消</button>
+          <button id="dialog-ok" class="primary">確定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="loading"><div class="loading-text" id="loading-text">載入中…</div></div>
+    <div class="toast hidden" id="toast"></div>
+  </body>
+</html>
